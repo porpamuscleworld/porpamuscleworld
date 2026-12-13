@@ -87,7 +87,7 @@ function animatePriceChange(element, newValue) {
   if (!element) return;
   element.style.opacity = '0';
   element.style.transform = 'translateY(-10px)';
-  
+
   setTimeout(() => {
     element.textContent = newValue;
     element.style.opacity = '1';
@@ -108,7 +108,7 @@ function initMobileNav() {
   function toggleMenu(show) {
     const isActive = show !== undefined ? show : !navMenu.classList.contains('active');
     navMenu.classList.toggle('active', isActive);
-    
+
     const icon = toggleBtn.querySelector('i');
     if (icon) {
       icon.className = isActive ? 'ri-close-line' : 'ri-menu-line';
@@ -215,7 +215,7 @@ function initModalLogic() {
       }
 
       // Open WhatsApp with pre-filled details
-      const whatsappNumber = '9779865542494';
+      const whatsappNumber = '9779869068857';
       const textMessage = `Hi Porpa Muscle World Gym! I would like to join.\n\n*Here are my details:*\n• *Name:* ${name}\n• *Phone:* ${phone}\n• *Package:* ${packageText}\n• *Duration:* ${durationText}`;
       const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(textMessage)}`;
 
@@ -267,7 +267,7 @@ function initScrollHeader() {
  */
 function initSmoothScroll() {
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function(e) {
+    anchor.addEventListener('click', function (e) {
       const targetId = this.getAttribute('href');
       if (targetId === '#') return;
 
@@ -286,3 +286,4 @@ function initSmoothScroll() {
     });
   });
 }
+
