@@ -15,38 +15,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initSmoothScroll();
 });
 
-// Pricing Data Matrix (Exact rates matching requirement)
-const PRICING_DATA = {
-  '1m': {
-    period: '/ 1 Month',
-    gym: '3,000',
-    cardio: '5,000',
-    group: '3,000',
-    full: '10,000'
-  },
-  '3m': {
-    period: '/ 3 Months',
-    gym: '8,000',
-    cardio: '14,000',
-    group: '8,000',
-    full: '27,000'
-  },
-  '6m': {
-    period: '/ 6 Months',
-    gym: '15,000',
-    cardio: '26,000',
-    group: '15,000',
-    full: '54,000'
-  },
-  '1y': {
-    period: '/ 1 Year',
-    gym: '28,000',
-    cardio: '50,000',
-    group: '28,000',
-    full: '100,000'
-  }
-};
-
 /**
  * Initialize Interactive Pricing Duration Switcher
  */
@@ -66,7 +34,7 @@ function initPricingSwitcher() {
       tab.classList.add('active');
 
       const duration = tab.getAttribute('data-duration');
-      const data = PRICING_DATA[duration];
+      const data = tab.dataset;
 
       if (data) {
         // Animate price numbers transition
@@ -215,8 +183,9 @@ function initModalLogic() {
       }
 
       // Open WhatsApp with pre-filled details
-      const whatsappNumber = '9779869068857';
-      const textMessage = `Hi Porpa Muscle World Gym! I would like to join.\n\n*Here are my details:*\n• *Name:* ${name}\n• *Phone:* ${phone}\n• *Package:* ${packageText}\n• *Duration:* ${durationText}`;
+      const whatsappNumber = leadForm.dataset.whatsappNumber;
+      const gymName = leadForm.dataset.gymName;
+      const textMessage = `Hi ${gymName}! I would like to join.\n\n*Here are my details:*\n• *Name:* ${name}\n• *Phone:* ${phone}\n• *Package:* ${packageText}\n• *Duration:* ${durationText}`;
       const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(textMessage)}`;
 
       window.open(whatsappUrl, '_blank');

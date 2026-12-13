@@ -1,0 +1,14 @@
+{
+  "title": "OUR FACILITIES",
+  "subtitle": "Everything you need under one roof to train hard, recover fast, and feel your absolute best.",
+  "items": [
+    {"icon":"svg-dumbbell","title":"Gym & Free Weights","description":"Complete strength area with dumbbells, squat racks, barbells, and plate-loaded machines."},
+    {"icon":"ri-heart-pulse-line","title":"Cardio Zone","description":"High-performance treadmills, rowers, ellipticals, and stationary bikes for endurance."},
+    {"icon":"ri-music-2-line","title":"Zumba Studio","description":"High-energy rhythm workouts led by certified dance instructors to burn calories with fun."},
+    {"icon":"ri-run-line","title":"Aerobics Classes","description":"Dynamic group cardio sessions focused on stamina, agility, and overall body conditioning."},
+    {"icon":"ri-leaf-line","title":"Yoga Studio","description":"Mindful sessions designed to improve flexibility, balance, core stability, and mental clarity."},
+    {"icon":"ri-body-scan-line","title":"Mat Classes","description":"Targeted core strengthening, Pilates mat exercises, and functional bodyweight training."},
+    {"icon":"ri-temp-hot-line","title":"Thermal Sauna","description":"Traditional dry sauna room for muscle relaxation, circulation, and post-workout detox."},
+    {"icon":"ri-mist-line","title":"Steam Room","description":"Soothing steam bath facility designed to relieve joint tension and rejuvenate your skin."}
+  ]
+}

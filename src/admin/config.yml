@@ -1,0 +1,239 @@
+backend:
+  name: github
+  repo: REPLACE_WITH_OWNER/REPLACE_WITH_REPO
+  branch: main
+  base_url: https://porpamuscleworld.com.np
+  auth_endpoint: api/auth
+media_folder: src/assets/images/uploads
+public_folder: /assets/images/uploads
+publish_mode: editorial_workflow
+collections:
+  - name: site
+    label: Site and Contact Details
+    files:
+      - name: site
+        label: Gym Website Content
+        file: src/_data/site.json
+        format: json
+        fields:
+          - { name: gymNameEnglish, label: Gym Name (English), widget: string }
+          - { name: gymNameNepali, label: Gym Name (Nepali), widget: string }
+          - { name: brandShortEnglish, label: Short English Brand Name, widget: string }
+          - { name: brandShortNepali, label: Short Nepali Brand Name, widget: string }
+          - { name: brandDescriptor, label: Brand Descriptor, widget: string }
+          - { name: tagline, label: Short Tagline, widget: string }
+          - { name: description, label: Search Description, widget: text }
+          - { name: googleSiteVerification, label: Google Site Verification, widget: string, hint: Keep this code unchanged unless Google gives you a replacement. }
+          - { name: phones, label: Phone Numbers, widget: list, field: { label: Phone Number, widget: string } }
+          - { name: whatsappNumber, label: WhatsApp Number, widget: string, hint: Country code plus number, with no spaces or plus sign. }
+          - { name: address, label: Gym Address, widget: string }
+          - { name: addressUrl, label: Google Maps Place Link, widget: string }
+          - { name: openingHours, label: Opening Hours, widget: string }
+          - { name: mapEmbedUrl, label: Google Maps Embed URL, widget: string }
+          - { name: instagram, label: Instagram URL, widget: string, required: false, hint: Leave blank to hide this social link. }
+          - { name: facebook, label: Facebook URL, widget: string, required: false, hint: Leave blank to hide this social link. }
+          - { name: status_banner, label: Optional Status Banner, widget: string, required: false, hint: Leave blank to hide the banner. }
+          - name: hero
+            label: Home Hero
+            widget: object
+            fields:
+              - { name: title, label: Main Heading, widget: string }
+              - { name: titleAccent, label: Heading Accent, widget: string }
+              - { name: quote, label: Introductory Quote, widget: text }
+              - { name: features, label: Quick Features, widget: list, field: { label: Feature, widget: string } }
+              - { name: joinNowLabel, label: Join Button Text, widget: string }
+              - { name: viewMembershipsLabel, label: Membership Button Text, widget: string }
+              - { name: navigationToggleLabel, label: Mobile Menu Accessibility Label, widget: string }
+              - { name: floatingTitle, label: Image Card Heading, widget: string }
+              - { name: floatingDescription, label: Image Card Text, widget: string }
+          - name: about
+            label: About Section
+            widget: object
+            fields:
+              - { name: title, label: Section Heading, widget: string }
+              - { name: copy, label: About Text, widget: text }
+              - name: highlights
+                label: Highlight Cards
+                widget: list
+                fields:
+                  - { name: icon, label: Icon Class, widget: string }
+                  - { name: title, label: Heading, widget: string }
+                  - { name: description, label: Description, widget: string }
+          - name: gallery
+            label: Gallery Section
+            widget: object
+            fields:
+              - { name: title, label: Section Heading, widget: string }
+              - { name: subtitle, label: Intro Text, widget: text }
+              - name: items
+                label: Gallery Photos
+                widget: list
+                fields:
+                  - { name: image, label: Photo, widget: image }
+                  - { name: alt, label: Image Description, widget: string }
+                  - { name: title, label: Photo Heading, widget: string }
+                  - { name: description, label: Photo Caption, widget: string }
+          - { name: navigation, label: Navigation Labels, widget: list, field: { label: Menu Label, widget: string } }
+          - name: heroImage
+            label: Hero Photo
+            widget: object
+            fields:
+              - { name: src, label: Photo, widget: image }
+              - { name: alt, label: Image Description, widget: string }
+          - name: aboutImages
+            label: About Photos
+            widget: list
+            fields:
+              - { name: src, label: Photo, widget: image }
+              - { name: alt, label: Image Description, widget: string }
+              - { name: class, label: Layout Style, widget: string }
+          - name: contact
+            label: Contact Section
+            widget: object
+            fields:
+              - { name: title, label: Heading, widget: string }
+              - { name: titleAccent, label: Heading Accent, widget: string }
+              - { name: intro, label: Contact Intro, widget: text }
+              - { name: whatsappMessage, label: WhatsApp Greeting, widget: string }
+              - { name: addressLabel, label: Address Heading, widget: string }
+              - { name: phoneLabel, label: Phone Heading, widget: string }
+              - { name: hoursLabel, label: Opening Hours Heading, widget: string }
+              - { name: whatsappButtonLabel, label: WhatsApp Button Text, widget: string }
+          - name: footer
+            label: Footer
+            widget: object
+            fields:
+              - { name: copyrightYear, label: Copyright Year, widget: string }
+              - { name: copyrightSuffix, label: Copyright Ending, widget: string }
+              - { name: developerUrl, label: Developer Website, widget: string }
+              - { name: developerName, label: Developer Name, widget: string }
+              - { name: developerCreditPrefix, label: Developer Credit Text, widget: string }
+              - { name: instagramLabel, label: Instagram Accessibility Label, widget: string }
+              - { name: facebookLabel, label: Facebook Accessibility Label, widget: string }
+          - name: membershipForm
+            label: Join Form and Confirmation
+            widget: object
+            fields:
+              - { name: title, label: Form Heading, widget: string }
+              - { name: closeLabel, label: Close Button Accessibility Label, widget: string }
+              - { name: description, label: Form Intro, widget: text }
+              - { name: nameLabel, label: Name Field Label, widget: string }
+              - { name: namePlaceholder, label: Name Example, widget: string }
+              - { name: phoneLabel, label: Phone Field Label, widget: string }
+              - { name: phonePlaceholder, label: Phone Example, widget: string }
+              - { name: packageLabel, label: Package Field Label, widget: string }
+              - name: packageOptions
+                label: Package Choices
+                widget: list
+                fields:
+                  - { name: value, label: Internal Package ID, widget: string }
+                  - { name: label, label: Choice Text, widget: string }
+              - { name: durationLabel, label: Duration Field Label, widget: string }
+              - { name: submitLabel, label: Submit Button Text, widget: string }
+              - { name: toastTitle, label: Confirmation Heading, widget: string }
+              - { name: toastDescription, label: Confirmation Text, widget: string }
+  - name: pricing
+    label: Membership Pricing
+    files:
+      - name: pricing
+        label: Packages and Prices
+        file: src/_data/pricing.json
+        format: json
+        fields:
+          - { name: sectionTitle, label: Pricing Section Heading, widget: string }
+          - { name: sectionSubtitle, label: Pricing Intro Text, widget: text }
+          - { name: currency, label: Currency Label, widget: string }
+          - name: durations
+            label: Membership Durations
+            widget: list
+            fields:
+              - { name: id, label: Duration ID (keep unchanged), widget: string }
+              - { name: label, label: Duration Name, widget: string }
+              - { name: badge, label: Badge Text, widget: string, required: false }
+          - name: packages
+            label: Packages
+            widget: list
+            fields:
+              - { name: id, label: Package ID (keep unchanged), widget: string }
+              - { name: title, label: Package Name, widget: string }
+              - { name: buttonLabel, label: Button Text, widget: string }
+              - { name: featured, label: Highlight this package, widget: boolean }
+              - { name: badge, label: Highlight Badge, widget: string, required: false }
+              - name: features
+                label: Included and Excluded Benefits
+                widget: list
+                fields:
+                  - { name: text, label: Benefit Text, widget: string }
+                  - { name: included, label: Included, widget: boolean, required: false }
+                  - { name: strong, label: Emphasize Text, widget: boolean, required: false }
+          - name: prices
+            label: Prices by Duration
+            widget: object
+            fields:
+              - { name: 1m, label: 1 Month, widget: object, fields: [{ name: period, label: Period Text, widget: string }, { name: gym, label: Gym Only Price, widget: string }, { name: cardio, label: Gym + Cardio Price, widget: string }, { name: classes, label: Zumba + Yoga Price, widget: string }, { name: full, label: Full Package Price, widget: string }] }
+              - { name: 3m, label: 3 Months, widget: object, fields: [{ name: period, label: Period Text, widget: string }, { name: gym, label: Gym Only Price, widget: string }, { name: cardio, label: Gym + Cardio Price, widget: string }, { name: classes, label: Zumba + Yoga Price, widget: string }, { name: full, label: Full Package Price, widget: string }] }
+              - { name: 6m, label: 6 Months, widget: object, fields: [{ name: period, label: Period Text, widget: string }, { name: gym, label: Gym Only Price, widget: string }, { name: cardio, label: Gym + Cardio Price, widget: string }, { name: classes, label: Zumba + Yoga Price, widget: string }, { name: full, label: Full Package Price, widget: string }] }
+              - { name: 1y, label: 1 Year, widget: object, fields: [{ name: period, label: Period Text, widget: string }, { name: gym, label: Gym Only Price, widget: string }, { name: cardio, label: Gym + Cardio Price, widget: string }, { name: classes, label: Zumba + Yoga Price, widget: string }, { name: full, label: Full Package Price, widget: string }] }
+          - name: addOn
+            label: Sauna and Steam Add-on
+            widget: object
+            fields:
+              - { name: title, label: Add-on Heading, widget: string }
+              - { name: description, label: Add-on Intro, widget: text }
+              - name: rates
+                label: Session Rates
+                widget: list
+                fields:
+                  - { name: label, label: Customer Type, widget: string }
+                  - { name: price, label: Price or Offer, widget: string }
+                  - { name: featured, label: Highlight this rate, widget: boolean, required: false }
+  - name: facilities
+    label: Facilities
+    files:
+      - name: facilities
+        label: Facility Cards
+        file: src/_data/facilities.json
+        format: json
+        fields:
+          - { name: title, label: Section Heading, widget: string }
+          - { name: subtitle, label: Intro Text, widget: text }
+          - name: items
+            label: Facility List
+            widget: list
+            fields:
+              - { name: icon, label: Icon Class, widget: string, hint: Keep existing icon class names unless a developer provides a new one. }
+              - { name: title, label: Facility Name, widget: string }
+              - { name: description, label: Facility Description, widget: text }
+  - name: trainers
+    label: Trainers
+    files:
+      - name: trainers
+        label: Trainer Profiles
+        file: src/_data/trainers.json
+        format: json
+        fields:
+          - { name: title, label: Trainer Section Heading, widget: string, required: false }
+          - name: trainers
+            label: Trainer List
+            widget: list
+            fields:
+              - { name: name, label: Trainer Name, widget: string }
+              - { name: specialty, label: Specialty, widget: string }
+              - { name: bio, label: Biography, widget: text }
+              - { name: photo, label: Trainer Photo, widget: image }
+  - name: testimonials
+    label: Testimonials
+    files:
+      - name: testimonials
+        label: Member Testimonials
+        file: src/_data/testimonials.json
+        format: json
+        fields:
+          - { name: title, label: Testimonial Section Heading, widget: string, required: false }
+          - name: testimonials
+            label: Testimonial List
+            widget: list
+            fields:
+              - { name: name, label: Member Name, widget: string }
+              - { name: quote, label: Member Feedback, widget: text }
+              - { name: detail, label: Member Detail, widget: string }

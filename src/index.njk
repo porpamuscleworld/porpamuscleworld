@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ site.gymNameEnglish }} | {{ site.tagline }}</title>
+  <meta name="description"
+    content="{{ site.description }}">
+  <meta name="google-site-verification" content="{{ site.googleSiteVerification }}">
+
+  <!-- Favicon & Search Engine Site Icons (Google compliant 48px multiples) -->
+  <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/images/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="assets/images/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/images/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png">
+
+  <!-- Canonical & Social Meta Tags -->
+  <link rel="canonical" href="https://porpamuscleworld.com.np/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://porpamuscleworld.com.np/">
+  <meta property="og:title" content="{{ site.gymNameEnglish }} | {{ site.tagline }}">
+  <meta property="og:description"
+    content="{{ site.description }}">
+  <meta property="og:image" content="https://porpamuscleworld.com.np/assets/images/logo.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ site.gymNameEnglish }} | {{ site.tagline }}">
+  <meta name="twitter:description"
+    content="{{ site.description }}">
+  <meta name="twitter:image" content="https://porpamuscleworld.com.np/assets/images/logo.png">
+
+  <!-- Google Fonts: Bebas Neue (Headings) & Inter (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&family=Oswald:wght@600;700&display=swap"
+    rel="stylesheet">
+
+
+  <!-- Remix Icon CDN for crisp line & solid fitness icons -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="application/ld+json">{{ {"@context":"https://schema.org","@type":"ExerciseGym","name":site.gymNameEnglish,"address":{"@type":"PostalAddress","streetAddress":"Ranibari, Lazimpat","addressLocality":"Kathmandu","addressCountry":"NP"},"telephone":site.phones[0],"openingHours":site.openingHours,"geo":{"@type":"GeoCoordinates","latitude":27.728413,"longitude":85.320539},"url":"https://porpamuscleworld.com.np/"} | dump | safe }}</script>
+</head>
+
+<body>
+  {% if site.status_banner %}<div class="announcement-bar"><div class="announcement-content">{{ site.status_banner }}</div></div>{% endif %}
+
+
+  <!-- Sticky Header Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="container header-container">
+      <a href="#home" class="logo-brand">
+        <img src="assets/images/logo.png" alt="{{ site.gymNameEnglish }} Logo" class="brand-logo-img">
+        <div class="logo-text-wrap">
+          <div class="logo-main-row">
+            <span class="logo-main">{{ site.brandShortEnglish }}</span>
+            <span class="logo-nepali">{{ site.brandShortNepali }}</span>
+          </div>
+          <span class="logo-sub">{{ site.brandDescriptor }}</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Menu -->
+      <ul class="nav-menu" id="nav-menu">
+        {% for label in site.navigation %}<li><a href="#{{ label | lower }}" class="nav-link{% if loop.first %} active{% endif %}">{{ label }}</a></li>{% endfor %}
+      </ul>
+
+      <!-- Header CTA & Mobile Toggle -->
+      <div class="header-actions">
+        <a href="#pricing" class="btn btn-primary js-open-modal">{{ site.hero.joinNowLabel }}</a>
+        <button class="mobile-toggle" id="mobile-toggle-btn" aria-label="{{ site.hero.navigationToggleLabel }}">
+          <i class="ri-menu-line"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section" id="home">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <h1 class="hero-title">
+          {{ site.hero.title }} <span>{{ site.hero.titleAccent }}</span>
+        </h1>
+        <p class="hero-quote">{{ site.hero.quote }}</p>
+        <div class="hero-cta-group">
+          <a href="#pricing" class="btn btn-primary js-open-modal">
+            {{ site.hero.joinNowLabel }}
+          </a>
+          <a href="#pricing" class="btn btn-outline">
+            {{ site.hero.viewMembershipsLabel }} <i class="ri-arrow-down-line"></i>
+          </a>
+        </div>
+        <div class="hero-features-list">
+          {% for feature in site.hero.features %}<div class="feature-item">
+            <i class="ri-checkbox-circle-fill"></i>
+            <span>{{ feature }}</span>
+          </div>{% endfor %}
+        </div>
+      </div>
+
+      <!-- Hero Visual -->
+      <div class="hero-media-wrapper">
+        <div class="hero-image-frame">
+          <img src="{{ site.heroImage.src }}" alt="{{ site.heroImage.alt }}" width="800" height="480">
+        </div>
+        <div class="hero-floating-card">
+          <div class="floating-card-icon">
+            <i class="ri-trophy-line"></i>
+          </div>
+          <div class="floating-card-text">
+            <h4>{{ site.hero.floatingTitle }}</h4>
+            <p>{{ site.hero.floatingDescription }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About / Our Approach Section -->
+  <section class="about-section section-padding" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-content-box">
+          <h2 class="section-title">{{ site.about.title }}</h2>
+          <p class="about-copy">{{ site.about.copy }}</p>
+
+          <div class="about-highlights">
+            {% for highlight in site.about.highlights %}<div class="highlight-card">
+              <div class="highlight-icon">
+                <i class="{{ highlight.icon }}"></i>
+              </div>
+              <h4>{{ highlight.title }}</h4>
+              <p>{{ highlight.description }}</p>
+            </div>{% endfor %}
+          </div>
+        </div>
+
+        <div class="about-visual-grid">
+          {% for photo in site.aboutImages %}<div class="about-img-box{% if photo.class %} {{ photo.class }}{% endif %}">
+            <img src="{{ photo.src }}" alt="{{ photo.alt }}" width="400" height="{% if loop.first %}600{% else %}280{% endif %}">
+          </div>{% endfor %}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Facilities Section -->
+  <section class="facilities-section section-padding" id="facilities">
+    <div class="container">
+      <div class="section-title-wrap">
+        <h2 class="section-title">{{ facilities.title }}</h2>
+        <p class="section-subtitle">{{ facilities.subtitle }}</p>
+      </div>
+
+      <div class="facilities-grid">
+        {% for facility in facilities.items %}<div class="facility-card">
+          <div class="facility-icon-wrap">
+            {% if facility.icon == "svg-dumbbell" %}
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6.5 6.5h1v11h-1z" />
+              <path d="M16.5 6.5h1v11h-1z" />
+              <path d="M7.5 9.5h9" />
+              <path d="M7.5 14.5h9" />
+              <path d="M4 8.5h2.5v7H4z" />
+              <path d="M17.5 8.5H20v7h-2.5z" />
+            </svg>
+            {% else %}<i class="{{ facility.icon }}"></i>{% endif %}
+          </div>
+          <h3>{{ facility.title }}</h3>
+          <p>{{ facility.description }}</p>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  {% if trainers.trainers.length %}<!-- Trainers Section -->
+  <section class="trainers-section section-padding">
+    <div class="container">
+      <div class="section-title-wrap"><h2 class="section-title">{{ trainers.title }}</h2></div>
+      <div class="trainers-grid">
+        {% for trainer in trainers.trainers %}<div class="trainer-card">
+          <div class="trainer-img-wrap"><img src="{{ trainer.photo }}" alt="{{ trainer.name }}" width="400" height="320"></div>
+          <div class="trainer-info"><h3 class="trainer-name">{{ trainer.name }}</h3><p class="trainer-specialty">{{ trainer.specialty }}</p><p class="trainer-desc">{{ trainer.bio }}</p></div>
+        </div>{% endfor %}
+      </div>
+    </div>
+  </section>{% endif %}
+
+  <!-- Membership Pricing Section -->
+  <section class="pricing-section section-padding" id="pricing">
+    <div class="container">
+      <div class="section-title-wrap">
+        <h2 class="section-title">{{ pricing.sectionTitle }}</h2>
+        <p class="section-subtitle">
+          {{ pricing.sectionSubtitle }}
+        </p>
+      </div>
+
+      <!-- Duration Selector Tabs -->
+      <div class="pricing-controls">
+        {% for duration in pricing.durations %}<button class="duration-tab{% if loop.first %} active{% endif %}" data-duration="{{ duration.id }}" data-period="{{ pricing.prices[duration.id].period }}" data-gym="{{ pricing.prices[duration.id].gym }}" data-cardio="{{ pricing.prices[duration.id].cardio }}" data-group="{{ pricing.prices[duration.id].classes }}" data-full="{{ pricing.prices[duration.id].full }}">
+          {{ duration.label }}{% if duration.badge %} <span class="save-tag">{{ duration.badge }}</span>{% endif %}
+        </button>{% endfor %}
+      </div>
+
+      <!-- Responsive Pricing Grid -->
+      <div class="pricing-grid">
+        {% for package in pricing.packages %}<div class="pricing-card{% if package.featured %} featured{% endif %}">
+          {% if package.featured %}<div class="featured-badge"><i class="ri-vip-crown-fill"></i> {{ package.badge }}</div>{% endif %}
+          <div class="plan-header">
+            <h3 class="plan-title">{{ package.title }}</h3>
+            <div class="plan-price-wrap">
+              <span class="currency">{{ pricing.currency }}</span>
+              <span class="amount" id="price-{% if package.id == 'classes' %}group{% else %}{{ package.id }}{% endif %}">{{ pricing.prices['1m'][package.id] }}</span>
+              <span class="period plan-period-text">{{ pricing.prices['1m'].period }}</span>
+            </div>
+          </div>
+          <ul class="plan-features">
+            {% for feature in package.features %}<li{% if feature.included == false %} class="disabled"{% endif %}><i class="{% if feature.included == false %}ri-close-circle-line{% else %}ri-checkbox-circle-fill{% endif %}"></i> {% if feature.strong %}<strong>{{ feature.text }}</strong>{% else %}{{ feature.text }}{% endif %}</li>{% endfor %}
+          </ul>
+          <a href="#contact" class="btn {% if package.featured %}btn-primary{% else %}btn-outline{% endif %} js-open-modal" data-package="{{ package.id }}">{{ package.buttonLabel }}</a>
+        </div>{% endfor %}
+      </div>
+
+      <!-- Sauna & Steam Add-on Pricing Box -->
+      <div class="sauna-addon-box">
+        <div class="sauna-info">
+          <h4><i class="ri-temp-hot-line"></i> {{ pricing.addOn.title }}</h4>
+          <p>{{ pricing.addOn.description }}</p>
+        </div>
+        <div class="sauna-rates">
+          {% for rate in pricing.addOn.rates %}<div class="rate-pill"{% if rate.featured %} style="border-color: var(--accent-gold); background: rgba(197,155,39,0.2);"{% endif %}>
+            <span>{{ rate.label }}</span>
+            <strong>{{ rate.price }}</strong>
+          </div>{% endfor %}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Section -->
+  <section class="gallery-section section-padding" id="gallery">
+    <div class="container">
+      <div class="section-title-wrap">
+        <h2 class="section-title">{{ site.gallery.title }}</h2>
+        <p class="section-subtitle">{{ site.gallery.subtitle }}</p>
+      </div>
+
+      <!-- Photo Gallery Grid -->
+      <div class="gallery-grid">
+        {% for item in site.gallery.items %}<div class="gallery-item">
+          <img src="{{ item.image }}" alt="{{ item.alt }}" width="400" height="280">
+          <div class="gallery-overlay">
+            <h4>{{ item.title }}</h4>
+            <p>{{ item.description }}</p>
+          </div>
+        </div>{% endfor %}
+      </div>
+    </div>
+  </section>
+
+  {% if testimonials.testimonials.length %}<!-- Testimonials Section -->
+  <section class="testimonials-section section-padding">
+    <div class="container">
+      <div class="section-title-wrap"><h2 class="section-title">{{ testimonials.title }}</h2></div>
+      <div class="testimonials-grid">
+        {% for testimonial in testimonials.testimonials %}<div class="testimonial-card">
+          <div class="testimonial-quote-mark">“</div><p class="testimonial-text">{{ testimonial.quote }}</p>
+          <div class="testimonial-author"><div class="author-avatar">{{ testimonial.name | first }}</div><div class="author-info"><h5>{{ testimonial.name }}</h5><p>{{ testimonial.detail }}</p></div></div>
+        </div>{% endfor %}
+      </div>
+    </div>
+  </section>{% endif %}
+
+  <!-- Contact & Location Section -->
+  <section class="contact-section" id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info-col">
+          <h2 class="contact-title">{{ site.contact.title }} <span>{{ site.contact.titleAccent }}</span></h2>
+          <p class="contact-intro">{{ site.contact.intro }}</p>
+
+          <div class="contact-details-list">
+            <!-- Address -->
+            <div class="contact-detail-item">
+              <div class="detail-icon">
+                <i class="ri-map-pin-2-line"></i>
+              </div>
+              <div class="detail-text">
+                <h5>{{ site.contact.addressLabel }}</h5>
+                <p>
+                  <a href="{{ site.addressUrl }}"
+                    target="_blank" rel="noopener noreferrer" style="color: inherit;">
+                    {{ site.address }}
+                  </a>
+                </p>
+              </div>
+            </div>
+
+            <!-- Phone / WhatsApp -->
+            <div class="contact-detail-item">
+              <div class="detail-icon">
+                <i class="ri-phone-line"></i>
+              </div>
+              <div class="detail-text">
+                <h5>{{ site.contact.phoneLabel }}</h5>
+                <p><a href="tel:{{ site.phones[0] | replace(' ', '') }}">{{ site.phones[0] }} / {{ site.phones[1] }}</a></p>
+              </div>
+            </div>
+
+            <!-- Opening Hours -->
+            <div class="contact-detail-item">
+              <div class="detail-icon">
+                <i class="ri-time-line"></i>
+              </div>
+              <div class="detail-text">
+                <h5>{{ site.contact.hoursLabel }}</h5>
+                <p>{{ site.openingHours }}</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Direct WhatsApp Click-to-Chat CTA Button -->
+          <a href="https://wa.me/{{ site.whatsappNumber }}?text={{ site.contact.whatsappMessage | urlencode }}"
+            target="_blank" rel="noopener noreferrer" class="whatsapp-cta-btn">
+            <i class="ri-whatsapp-line" style="font-size: 1.5rem;"></i> {{ site.contact.whatsappButtonLabel }}
+          </a>
+        </div>
+
+        <!-- Google Maps Embed Location -->
+        <div class="contact-map-col">
+          <div class="map-container">
+            <iframe
+              src="{{ site.mapEmbedUrl }}"
+              width="600" height="450" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+              title="{{ site.gymNameEnglish }} Map Location"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="logo-brand">
+          <img src="assets/images/logo.png" alt="{{ site.gymNameEnglish }} Logo" class="brand-logo-img">
+          <div class="logo-text-wrap">
+            <div class="logo-main-row">
+              <span class="logo-main" style="color: #FFF;">{{ site.brandShortEnglish }}</span>
+              <span class="logo-nepali">{{ site.brandShortNepali }}</span>
+            </div>
+            <span class="logo-sub">{{ site.brandDescriptor }}</span>
+          </div>
+        </div>
+
+        <div class="social-links-wrap">
+          {% if site.instagram %}<a href="{{ site.instagram }}" target="_blank" rel="noopener noreferrer"
+            class="social-icon-btn" aria-label="{{ site.footer.instagramLabel }}">
+            <i class="ri-instagram-line"></i>
+          </a>{% endif %}
+          {% if site.facebook %}<a href="{{ site.facebook }}" target="_blank" rel="noopener noreferrer" class="social-icon-btn"
+            aria-label="{{ site.footer.facebookLabel }}">
+            <i class="ri-facebook-fill"></i>
+          </a>{% endif %}
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+      <p>&copy; {{ site.footer.copyrightYear }} {{ site.gymNameEnglish }} ({{ site.gymNameNepali }}). {{ site.footer.copyrightSuffix }}</p>
+        <p class="developer-credit">
+          {{ site.footer.developerCreditPrefix }} <a href="{{ site.footer.developerUrl }}" target="_blank" rel="noopener noreferrer"
+            class="dev-link">{{ site.footer.developerName }}</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lead Capture Modal -->
+  <div class="modal-backdrop" id="lead-modal">
+    <div class="modal-box">
+        <button class="modal-close-btn" id="close-modal-btn" aria-label="{{ site.membershipForm.closeLabel }}">&times;</button>
+      <div class="modal-header">
+        <img src="assets/images/logo.png" alt="{{ site.gymNameEnglish }} Emblem" class="modal-logo-img">
+        <h3>{{ site.membershipForm.title }}</h3>
+        <p>{{ site.membershipForm.description }}</p>
+      </div>
+      <form class="modal-form" id="lead-form" data-whatsapp-number="{{ site.whatsappNumber }}" data-gym-name="{{ site.gymNameEnglish }}">
+        <div class="form-group">
+          <label for="full-name">{{ site.membershipForm.nameLabel }}</label>
+          <input type="text" id="full-name" class="form-input" placeholder="{{ site.membershipForm.namePlaceholder }}" required>
+        </div>
+        <div class="form-group">
+          <label for="phone-number">{{ site.membershipForm.phoneLabel }}</label>
+          <input type="tel" id="phone-number" class="form-input" placeholder="{{ site.membershipForm.phonePlaceholder }}" required>
+        </div>
+        <div class="form-group">
+          <label for="package-interest">{{ site.membershipForm.packageLabel }}</label>
+          <select id="package-interest" class="form-input" required>
+            {% for option in site.membershipForm.packageOptions %}<option value="{{ option.value }}">{{ option.label }}</option>{% endfor %}
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="membership-duration">{{ site.membershipForm.durationLabel }}</label>
+          <select id="membership-duration" class="form-input" required>
+            {% for duration in pricing.durations %}<option value="{{ duration.id }}">{{ duration.label }}</option>{% endfor %}
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 0.5rem;">
+          {{ site.membershipForm.submitLabel }}
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification Message -->
+  <div class="toast-msg" id="toast-notification">
+    <i class="ri-checkbox-circle-fill" style="color: var(--accent-gold); font-size: 1.5rem;"></i>
+    <div>
+      <h5 style="margin: 0; font-size: 0.95rem;">{{ site.membershipForm.toastTitle }}</h5>
+      <p style="margin: 0; font-size: 0.8rem; color: #9CA3AF;">{{ site.membershipForm.toastDescription }}</p>
+    </div>
+  </div>
+
+  <!-- Main JavaScript File -->
+  <script src="js/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,95 @@
+{
+  "gymNameEnglish": "Porpa Muscle World Gym",
+  "gymNameNepali": "पोर्पा मसल वर्ल्ड जिम",
+  "brandShortEnglish": "PORPA",
+  "brandShortNepali": "पोर्पा",
+  "brandDescriptor": "MUSCLE WORLD GYM",
+  "tagline": "Build Strength, Health & Confidence",
+  "description": "Porpa Muscle World Gym combines expert trainers, modern equipment, and personalized programs to help you achieve lasting results.",
+  "googleSiteVerification": "DFsnG4vhCGioFES7juiQOF92iGtMmScsoIGLE71aA04",
+  "phones": ["+977 9865542494", "+977 9869068857"],
+  "whatsappNumber": "9779869068857",
+  "address": "Porpa Muscle World Gym, Ranibari, Lazimpat, Kathmandu",
+  "addressUrl": "https://www.google.com/maps/place/Porpa+Muscle+World+gym/@27.7282037,85.3178838,17z/data=!3m1!4b1!4m6!3m5!1s0x39eb198389945b1b:0x495a92adfe8dc22f!8m2!3d27.728199!4d85.3204587!16s%2Fg%2F11zyvlm9w5",
+  "openingHours": "Sunday - Friday : 5:00 AM to 8:00 PM",
+  "mapEmbedUrl": "https://maps.google.com/maps?q=Porpa+Muscle+World+gym,+Ranibari,+Kathmandu&t=&z=17&ie=UTF8&iwloc=&output=embed",
+  "instagram": "https://www.instagram.com/porpamuscleworldgym/",
+  "facebook": "",
+  "status_banner": "",
+  "hero": {
+    "title": "PORPA MUSCLE",
+    "titleAccent": "WORLD GYM",
+    "quote": "\"At Porpa Muscle World Gym, we combine expert trainers, modern equipment, and personalized programs to help you achieve lasting results.\"",
+    "features": ["High-End Equipment", "Group Fitness Classes", "Premium Facility"],
+    "joinNowLabel": "Join Now",
+    "viewMembershipsLabel": "View Memberships",
+    "navigationToggleLabel": "Toggle navigation menu",
+    "floatingTitle": "Transform Today",
+    "floatingDescription": "Certified Personal Training & Group Classes"
+  },
+  "about": {
+    "title": "A PLACE OF TRANSFORMATION",
+    "copy": "\"Our gym is a place of transformation — where certified trainers guide you to real results, and a vibrant community celebrates every achievement. With structured programs, group classes, and a lifestyle focus on wellness and balance, we help you build strength, health, and confidence that lasts.\"",
+    "highlights": [
+      {"icon": "ri-user-star-line", "title": "Certified Trainers", "description": "Personalized Guidance for Every Fitness Level"},
+      {"icon": "ri-pulse-line", "title": "Group Classes", "description": "Zumba, Aerobics & Mindfulness Yoga"},
+      {"icon": "ri-shield-flash-line", "title": "Modern Facility", "description": "Top Tier Equipment & Thermal Recovery Spa"},
+      {"icon": "ri-team-line", "title": "Vibrant Community", "description": "Supportive Atmosphere Every Step of the Way"}
+    ]
+  },
+  "gallery": {
+    "title": "FACILITY GALLERY",
+    "subtitle": "Experience the vibrant energy and modern equipment at Porpa Muscle World Gym.",
+    "items": [
+      {"image":"assets/images/hero_gym.jpg","alt":"Gym Floor Training Area","title":"Strength & Free Weight Floor","description":"Spacious, fully equipped lifting zone"},
+      {"image":"assets/images/zumba_class.jpg","alt":"Zumba Fitness Class","title":"High-Energy Zumba Studio","description":"Daily group dance and aerobics workouts"},
+      {"image":"assets/images/sauna_steam.jpg","alt":"Steam Spa Room","title":"Thermal Sauna & Steam Spa","description":"Post-workout recovery & muscle relief"}
+    ]
+  },
+  "navigation": ["Home", "About", "Facilities", "Pricing", "Gallery", "Contact"],
+  "heroImage": {"src":"assets/images/hero_gym.jpg","alt":"Porpa Muscle World Gym Training Floor"},
+  "aboutImages": [
+    {"src":"assets/images/zumba_class.jpg","alt":"Zumba & Aerobics Group Class","class":"tall"},
+    {"src":"assets/images/sauna_steam.jpg","alt":"Sauna & Steam Spa Facility","class":""},
+    {"src":"assets/images/trainer_male1.jpg","alt":"Certified Coach Support","class":""}
+  ],
+  "contact": {
+    "title": "START YOUR",
+    "titleAccent": "JOURNEY TODAY",
+    "intro": "Visit us, send a direct WhatsApp message, or drop by for a tour of our facility. We are here to answer your questions!",
+    "whatsappMessage": "Hi Porpa Muscle World Gym! I want to inquire about membership.",
+    "addressLabel": "Gym Address",
+    "phoneLabel": "Phone & WhatsApp",
+    "hoursLabel": "Opening Hours",
+    "whatsappButtonLabel": "Chat on WhatsApp Now"
+  },
+  "footer": {
+    "copyrightYear": "2026",
+    "copyrightSuffix": "All rights reserved.",
+    "developerUrl": "https://aaryamanandhar.com.np",
+    "developerName": "Aarya Manandhar",
+    "developerCreditPrefix": "Designed & Developed by",
+    "instagramLabel": "Instagram",
+    "facebookLabel": "Facebook"
+  },
+  "membershipForm": {
+    "title": "JOIN PORPA MUSCLE WORLD",
+    "closeLabel": "Close modal",
+    "description": "Fill out the form below and our team will get in touch to help you get started on your fitness journey.",
+    "nameLabel": "Your Full Name",
+    "namePlaceholder": "e.g. John Sharma",
+    "phoneLabel": "Phone / WhatsApp Number",
+    "phonePlaceholder": "e.g. 9800000000",
+    "packageOptions": [
+      {"value":"full","label":"Full Package (Gym + Cardio + Classes + Sauna)"},
+      {"value":"gym","label":"Gym Only"},
+      {"value":"cardio","label":"Gym + Cardio"},
+      {"value":"classes","label":"Zumba + Aerobics + Yoga"}
+    ],
+    "packageLabel": "Interested Package",
+    "durationLabel": "Membership Duration",
+    "submitLabel": "Submit Request →",
+    "toastTitle": "Request Sent Successfully!",
+    "toastDescription": "Our team will contact you shortly on WhatsApp."
+  }
+}
