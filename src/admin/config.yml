@@ -1,6 +1,6 @@
 backend:
   name: github
-  repo: REPLACE_WITH_OWNER/REPLACE_WITH_REPO
+  repo: porpamuscleworld/porpamuscleworld
   branch: main
   base_url: https://porpamuscleworld.com.np
   auth_endpoint: api/auth
