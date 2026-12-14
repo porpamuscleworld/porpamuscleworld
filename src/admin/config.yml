@@ -24,7 +24,7 @@ collections:
           - { name: tagline, label: Short Tagline, widget: string }
           - { name: description, label: Search Description, widget: text }
           - { name: googleSiteVerification, label: Google Site Verification, widget: string, hint: Keep this code unchanged unless Google gives you a replacement. }
-          - { name: phones, label: Phone Numbers, widget: list, field: { label: Phone Number, widget: string } }
+          - { name: phones, label: Phone Numbers, widget: list, field: { name: phone, label: Phone Number, widget: string } }
           - { name: whatsappNumber, label: WhatsApp Number, widget: string, hint: Country code plus number, with no spaces or plus sign. }
           - { name: address, label: Gym Address, widget: string }
           - { name: addressUrl, label: Google Maps Place Link, widget: string }
@@ -40,7 +40,7 @@ collections:
               - { name: title, label: Main Heading, widget: string }
               - { name: titleAccent, label: Heading Accent, widget: string }
               - { name: quote, label: Introductory Quote, widget: text }
-              - { name: features, label: Quick Features, widget: list, field: { label: Feature, widget: string } }
+              - { name: features, label: Quick Features, widget: list, field: { name: feature, label: Feature, widget: string } }
               - { name: joinNowLabel, label: Join Button Text, widget: string }
               - { name: viewMembershipsLabel, label: Membership Button Text, widget: string }
               - { name: navigationToggleLabel, label: Mobile Menu Accessibility Label, widget: string }
@@ -73,7 +73,7 @@ collections:
                   - { name: alt, label: Image Description, widget: string }
                   - { name: title, label: Photo Heading, widget: string }
                   - { name: description, label: Photo Caption, widget: string }
-          - { name: navigation, label: Navigation Labels, widget: list, field: { label: Menu Label, widget: string } }
+          - { name: navigation, label: Navigation Labels, widget: list, field: { name: label, label: Menu Label, widget: string } }
           - name: heroImage
             label: Hero Photo
             widget: object
