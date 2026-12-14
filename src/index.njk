@@ -397,11 +397,11 @@
       <form class="modal-form" id="lead-form" data-whatsapp-number="{{ site.whatsappNumber }}" data-gym-name="{{ site.gymNameEnglish }}">
         <div class="form-group">
           <label for="full-name">{{ site.membershipForm.nameLabel }}</label>
-          <input type="text" id="full-name" class="form-input" placeholder="{{ site.membershipForm.namePlaceholder }}" required>
+          <input type="text" id="full-name" class="form-input" placeholder="{{ site.membershipForm.namePlaceholder }}" autocomplete="name" required>
         </div>
         <div class="form-group">
           <label for="phone-number">{{ site.membershipForm.phoneLabel }}</label>
-          <input type="tel" id="phone-number" class="form-input" placeholder="{{ site.membershipForm.phonePlaceholder }}" required>
+          <input type="tel" id="phone-number" class="form-input" placeholder="{{ site.membershipForm.phonePlaceholder }}" inputmode="numeric" pattern="[0-9]+" autocomplete="tel" required>
         </div>
         <div class="form-group">
           <label for="package-interest">{{ site.membershipForm.packageLabel }}</label>

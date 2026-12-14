@@ -120,8 +120,30 @@ function initModalLogic() {
   const closeModalBtn = document.getElementById('close-modal-btn');
   const leadForm = document.getElementById('lead-form');
   const toastMsg = document.getElementById('toast-notification');
+  const fullNameInput = document.getElementById('full-name');
+  const phoneNumberInput = document.getElementById('phone-number');
 
   if (!modalBackdrop) return;
+
+  if (fullNameInput) {
+    fullNameInput.addEventListener('input', () => {
+      const cursor = fullNameInput.selectionStart;
+      const validBeforeCursor = fullNameInput.value
+        .slice(0, cursor)
+        .replace(/[^\p{L}\p{M}\s'-]/gu, '');
+      fullNameInput.value = fullNameInput.value.replace(/[^\p{L}\p{M}\s'-]/gu, '');
+      fullNameInput.setSelectionRange(validBeforeCursor.length, validBeforeCursor.length);
+    });
+  }
+
+  if (phoneNumberInput) {
+    phoneNumberInput.addEventListener('input', () => {
+      const cursor = phoneNumberInput.selectionStart;
+      const digitsBeforeCursor = phoneNumberInput.value.slice(0, cursor).replace(/\D/g, '');
+      phoneNumberInput.value = phoneNumberInput.value.replace(/\D/g, '');
+      phoneNumberInput.setSelectionRange(digitsBeforeCursor.length, digitsBeforeCursor.length);
+    });
+  }
 
   openModalBtns.forEach(btn => {
     btn.addEventListener('click', (e) => {
