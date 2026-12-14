@@ -10,11 +10,20 @@
       render: function () {
         var entry = this.props.entry;
         var data = entry && entry.get("data") ? entry.get("data").toJS() : {};
-        return h("main", { className: "container section-padding cms-preview" }, render(data));
+        return h("main", { className: "container section-padding cms-preview" }, render(data, this.props.getAsset));
       },
     });
   };
   var text = function (value) { return value || ""; };
+  var imageUrl = function (path, getAsset) {
+    if (!path) return "";
+    var url = path;
+    if (getAsset) {
+      try { url = getAsset(path).toString(); } catch (error) { url = path; }
+    }
+    if (/^(?:[a-z]+:|\/\/|\/)/i.test(url)) return url;
+    return "/" + url.replace(/^\.\//, "");
+  };
   var heading = function (title, subtitle) {
     return h("div", { className: "section-title-wrap" }, [
       h("h2", { className: "section-title", key: "title" }, text(title)),
@@ -27,7 +36,7 @@
     }));
   };
 
-  CMS.registerPreviewTemplate("site", preview(function (site) {
+  CMS.registerPreviewTemplate("site", preview(function (site, getAsset) {
     var hero = site.hero || {};
     var about = site.about || {};
     return h("div", { className: "cms-site-preview" }, [
@@ -57,7 +66,7 @@
           })),
         ]),
         h("div", { className: "hero-media-wrapper", key: "image" }, [
-          h("div", { className: "hero-image-frame", key: "frame" }, h("img", { src: (site.heroImage || {}).src || "/assets/images/logo.png", alt: text((site.heroImage || {}).alt) })),
+          h("div", { className: "hero-image-frame", key: "frame" }, h("img", { src: imageUrl((site.heroImage || {}).src || "/assets/images/logo.png", getAsset), alt: text((site.heroImage || {}).alt) })),
           h("div", { className: "hero-floating-card", key: "card" }, [h("h4", { key: "title" }, text(hero.floatingTitle)), h("p", { key: "description" }, text(hero.floatingDescription))]),
         ]),
       ])),
@@ -68,12 +77,12 @@
           cards(about.highlights, function (item, i) { return h("article", { className: "highlight-card", key: i }, [h("h4", { key: "title" }, text(item.title)), h("p", { key: "body" }, text(item.description))]); }, "about-highlights"),
         ]),
         h("div", { className: "about-visual-grid", key: "photos" }, (site.aboutImages || []).map(function (item, i) {
-          return h("div", { className: "about-img-box " + text(item.class), key: i }, h("img", { src: text(item.src), alt: text(item.alt) }));
+          return h("div", { className: "about-img-box " + text(item.class), key: i }, h("img", { src: imageUrl(item.src, getAsset), alt: text(item.alt) }));
         })),
       ])),
       h("section", { className: "gallery-section section-padding", key: "gallery" }, h("div", { className: "container" }, [
         heading((site.gallery || {}).title, (site.gallery || {}).subtitle),
-        cards((site.gallery || {}).items, function (item, i) { return h("article", { className: "gallery-item", key: i }, [h("img", { src: text(item.image), alt: text(item.alt), key: "img" }), h("div", { className: "gallery-overlay", key: "overlay" }, [h("h4", { key: "title" }, text(item.title)), h("p", { key: "body" }, text(item.description))])]); }, "gallery-grid"),
+        cards((site.gallery || {}).items, function (item, i) { return h("article", { className: "gallery-item", key: i }, [h("img", { src: imageUrl(item.image, getAsset), alt: text(item.alt), key: "img" }), h("div", { className: "gallery-overlay", key: "overlay" }, [h("h4", { key: "title" }, text(item.title)), h("p", { key: "body" }, text(item.description))])]); }, "gallery-grid"),
       ])),
       h("section", { className: "contact-section", key: "contact" }, h("div", { className: "container contact-grid" }, [
         h("div", { className: "contact-info-col", key: "details" }, [h("h2", { className: "contact-title", key: "title" }, [text((site.contact || {}).title), " ", h("span", { key: "accent" }, text((site.contact || {}).titleAccent))]), h("p", { className: "contact-intro", key: "intro" }, text((site.contact || {}).intro)), h("p", { key: "address" }, text(site.address)), h("p", { key: "phone" }, (site.phones || []).join(" / ")), h("p", { key: "hours" }, text(site.openingHours)), h("span", { className: "btn btn-primary", key: "whatsapp" }, text((site.contact || {}).whatsappButtonLabel))]),
@@ -90,8 +99,8 @@
     return h("section", { className: "facilities-section" }, [heading(data.title, data.subtitle), cards(data.items, function (item, i) { return h("article", { className: "facility-card", key: i }, [h("div", { className: "facility-icon-wrap", key: "icon" }, "✦"), h("h3", { key: "title" }, item.title), h("p", { key: "body" }, item.description)]); }, "facilities-grid")]);
   }));
 
-  CMS.registerPreviewTemplate("trainers", preview(function (data) {
-    return h("section", { className: "trainers-section" }, [heading(data.title), cards(data.trainers, function (item, i) { return h("article", { className: "trainer-card", key: i }, [h("div", { className: "trainer-img-wrap", key: "image" }, h("img", { src: text(item.photo), alt: text(item.name) })), h("div", { className: "trainer-info", key: "info" }, [h("h3", { className: "trainer-name", key: "name" }, item.name), h("p", { className: "trainer-specialty", key: "specialty" }, item.specialty), h("p", { className: "trainer-desc", key: "bio" }, item.bio)])]); }, "trainers-grid")]);
+  CMS.registerPreviewTemplate("trainers", preview(function (data, getAsset) {
+    return h("section", { className: "trainers-section" }, [heading(data.title), cards(data.trainers, function (item, i) { return h("article", { className: "trainer-card", key: i }, [h("div", { className: "trainer-img-wrap", key: "image" }, h("img", { src: imageUrl(item.photo, getAsset), alt: text(item.name) })), h("div", { className: "trainer-info", key: "info" }, [h("h3", { className: "trainer-name", key: "name" }, item.name), h("p", { className: "trainer-specialty", key: "specialty" }, item.specialty), h("p", { className: "trainer-desc", key: "bio" }, item.bio)])]); }, "trainers-grid")]);
   }));
 
   CMS.registerPreviewTemplate("testimonials", preview(function (data) {
