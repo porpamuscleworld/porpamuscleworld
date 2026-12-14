@@ -1,0 +1,59 @@
+.cms-preview {
+  max-width: 1240px;
+  padding-top: 0;
+  padding-bottom: 0;
+  background: var(--bg-main, #fafafc);
+}
+
+.cms-preview .site-header {
+  position: relative;
+  top: auto;
+  z-index: 1;
+}
+
+.cms-preview .hero-section,
+.cms-preview .about-section,
+.cms-preview .pricing-section,
+.cms-preview .facilities-section,
+.cms-preview .trainers-section,
+.cms-preview .testimonials-section,
+.cms-preview .gallery-section,
+.cms-preview .contact-section {
+  margin-bottom: 1rem;
+}
+
+.cms-preview .hero-section {
+  min-height: 480px;
+}
+
+.cms-preview .hero-image-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cms-preview .about-visual-grid img,
+.cms-preview .gallery-item img,
+.cms-preview .trainer-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cms-preview .contact-map-col iframe {
+  border: 0;
+  width: 100%;
+  min-height: 320px;
+}
+
+.cms-preview .nav-link {
+  display: inline-block;
+}
+
+.cms-preview .logo-brand {
+  gap: .6rem;
+}
+
+.cms-preview .logo-sub {
+  display: block;
+}
