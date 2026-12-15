@@ -32,12 +32,18 @@
   object-fit: cover;
 }
 
-.cms-preview .about-visual-grid img,
 .cms-preview .gallery-item img,
 .cms-preview .trainer-img-wrap img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.cms-preview .about-visual-grid img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #fff;
 }
 
 .cms-preview .contact-map-col iframe {
