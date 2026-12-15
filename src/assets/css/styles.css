@@ -718,6 +718,10 @@ button, input, select, textarea {
   gap: 1.25rem;
 }
 
+.about-visual-grid:has(.about-img-box:only-child) {
+  grid-template-columns: 1fr;
+}
+
 .about-img-box {
   border-radius: var(--radius-md);
   overflow: hidden;
@@ -727,8 +731,7 @@ button, input, select, textarea {
 .about-img-box img {
   width: 100%;
   height: 260px;
-  object-fit: contain;
-  background: #FFFFFF;
+  object-fit: cover;
   transition: var(--transition);
 }
 
@@ -740,9 +743,19 @@ button, input, select, textarea {
   grid-row: span 2;
 }
 
+.about-img-box.tall:only-child {
+  grid-row: auto;
+}
+
 .about-img-box.tall img {
   height: 100%;
   min-height: 420px;
+}
+
+.about-img-box.tall:only-child img {
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 1 / 1;
 }
 
 /* Facilities Section */
@@ -1823,6 +1836,11 @@ button, input, select, textarea {
   .about-img-box.tall img {
     height: 220px;
     min-height: 220px;
+  }
+
+  .about-img-box.tall:only-child img {
+    height: auto;
+    min-height: 0;
   }
 
   .pricing-card {
