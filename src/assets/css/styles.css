@@ -727,12 +727,13 @@ button, input, select, textarea {
 .about-img-box img {
   width: 100%;
   height: 260px;
-  object-fit: cover;
+  object-fit: contain;
+  background: #FFFFFF;
   transition: var(--transition);
 }
 
 .about-img-box:hover img {
-  transform: scale(1.05);
+  transform: none;
 }
 
 .about-img-box.tall {
